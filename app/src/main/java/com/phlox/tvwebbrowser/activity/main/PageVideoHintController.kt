@@ -15,11 +15,16 @@ import com.phlox.tvwebbrowser.webengine.PageVideo
  * while the [Host] allows hints (the setting). It hides after [SHOWN_MS], or at once when the page or the tab
  * changes, something covers the page, the page goes fullscreen or the video is no longer known. Back while it
  * shows ([backCallback], also while it fades out after its time) opens the Videos panel at the video.
+ * With [Host.opensVideos] the built-in player opens by the same rules in place of the hint ([Host.openPlayer]),
+ * except for protected videos, which it can not play.
  */
 class PageVideoHintController(private val host: Host) {
     interface Host {
         /** Hints are on (the setting) */
         val hintsAllowed: Boolean
+        /** The built-in player takes the videos of this page by itself (the setting and the player of the site) */
+        val opensVideos: Boolean
+        fun openPlayer(video: PageVideo)
         fun showHint()
         /** The plate fades out (in [FADE_MS]) after its time, else it goes at once */
         fun hideHint(fade: Boolean)
@@ -105,12 +110,19 @@ class PageVideoHintController(private val host: Host) {
         val duration = media.duration ?: video.duration
         //live streams have no duration
         if (duration != null && duration < MIN_DURATION) return false
-        return host.hintsAllowed
+        return opensPlayer(media) || host.hintsAllowed
     }
 
+    private fun opensPlayer(media: MediaState) = host.opensVideos && !media.drm
+
     private fun show() {
+        val video = video ?: return
         shownPages += page ?: return
-        shownVideos += video?.url ?: return
+        shownVideos += video.url
+        if (media?.let(::opensPlayer) == true) {
+            host.openPlayer(video)
+            return
+        }
         isShown = true
         handler.removeCallbacks(fadedRunnable)
         backCallback.isEnabled = true

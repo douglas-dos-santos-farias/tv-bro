@@ -99,4 +99,23 @@ class HlsPlaylistsTest {
         playlists.clear()
         assertNull(playlists["https://a.com/1.m3u8"])
     }
+
+    @Test
+    fun theOnlyMasterIsPlayedWhenTheOthersLastAsLongAsTheMedia() {
+        val master = PageVideo("https://stream.example.com/film.m3u8", PageVideo.Kind.HLS)
+        val video = PageVideo("https://cdn1.example.net/a/rendition.m3u8?sign=1", PageVideo.Kind.HLS)
+        val audio = PageVideo("https://cdn1.example.net/b/rendition.m3u8?sign=2", PageVideo.Kind.HLS)
+        //read again, the master lists its qualities at other addresses
+        val playlists = mutableMapOf<String, HlsPlaylist?>(
+            master.url to HlsPlaylist.Master(setOf("https://cdn1.example.net/a/rendition.m3u8?sign=3")),
+            video.url to HlsPlaylist.Media(183.1, ended = true), audio.url to HlsPlaylist.Media(183.2, ended = true))
+        fun match() = PageVideoMatch.of(MediaSource(null, mse = true), listOf(master, video, audio), 183.14, playlists::get)
+        assertEquals(PageVideoMatch(master), match())
+        //another stream of another length: not clear
+        playlists[audio.url] = HlsPlaylist.Media(20.0, ended = true)
+        assertEquals(null, match().video)
+        //two masters: not clear
+        playlists[audio.url] = HlsPlaylist.Master(setOf("https://cdn1.example.net/x.m3u8"))
+        assertEquals(null, match().video)
+    }
 }

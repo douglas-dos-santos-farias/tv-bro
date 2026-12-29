@@ -98,7 +98,8 @@ data class PageVideoMatch(val video: PageVideo?, val choices: List<PageVideo> = 
          * Among the videos of the frame of the media ([PageVideoList.videosOf]): the one at its address, else,
          * for media the page streams itself (MSE), the only stream (HLS or DASH) of the frame, or the only one
          * that lasts as long as the media ([duration], seconds) when the durations of all of them are known
-         * ([playlists]); the others are [choices]
+         * ([playlists]), or the only master playlist when all the others last as long as the media (they are its
+         * qualities); the others are [choices]
          */
         fun of(source: MediaSource?, frameVideos: List<PageVideo>, duration: Double? = null,
                playlists: (String) -> HlsPlaylist? = { null }): PageVideoMatch {
@@ -113,6 +114,12 @@ data class PageVideoMatch(val video: PageVideo?, val choices: List<PageVideo> = 
             val fitting = durations.map { it?.let { d -> fits(d, duration) } }
             if (fitting.count { it == true } == 1 && fitting.none { it == null }) {
                 return PageVideoMatch(streams[fitting.indexOf(true)])
+            }
+            //one master and playlists as long as the media: its qualities, whose addresses the server signs anew for
+            //each request, so the master that was read again does not list them (Mux)
+            val master = streams.indices.singleOrNull { playlists(streams[it].url) is HlsPlaylist.Master }
+            if (master != null && fitting[master] == null && fitting.indices.all { it == master || fitting[it] == true }) {
+                return PageVideoMatch(streams[master])
             }
             //those that last as long as the media first
             return PageVideoMatch(null, known.indices.sortedBy { if (fitting[it] == true) 0 else 1 }.map { known[it] },

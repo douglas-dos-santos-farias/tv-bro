@@ -56,7 +56,7 @@ class SettingsNavigator(
     enum class Key {
         SEARCH_ENGINE, SEARCH_URL, SEARCH_SUGGESTIONS, SEARCH_SUGGEST_URL, HOME_PAGE, HOME_PAGE_URL, HOME_PAGE_LINKS, HOME_PAGE_BOOKMARKS_FOLDER,
         CHANNEL_BOOKMARKS, CHANNEL_BOOKMARKS_SOURCE, CHANNEL_TABS, CHANNEL_DOWNLOADS,
-        SITE_VIEW, USER_AGENT, USER_AGENT_STRING, AUTOPLAY, AD_BLOCK, TRACKING_PROTECTION, FILTER_LIST, REGIONAL_LIST, CUSTOM_LIST, UPDATE_LISTS, VIDEO_PLAYER, VIDEO_HINT,
+        SITE_VIEW, USER_AGENT, USER_AGENT_STRING, AUTOPLAY, AD_BLOCK, TRACKING_PROTECTION, FILTER_LIST, REGIONAL_LIST, CUSTOM_LIST, UPDATE_LISTS, VIDEO_PLAYER, VIDEO_AUTO_OPEN, VIDEO_HINT,
         INTERFACE, THEME, DARKENING, BAR_FOCUS, BAR_LAYOUT, KEEP_SCREEN_ON, MATCH_FRAME_RATE,
         CURSOR_POINTER, CURSOR_SPEED, CURSOR_ACCELERATION, JOYSTICK, MOUSE_RIGHT_BUTTON, SHORTCUT,
         CLEAR_DATA, ENGINE_DEBUG, HISTORY_RETENTION, ASK_BEFORE_DOWNLOAD, DOWNLOAD_FOLDER, PROXY, PROXY_TYPE, PROXY_HOST, PROXY_PORT, PROXY_USERNAME, PROXY_PASSWORD, DNS, DNS_URL,
@@ -194,6 +194,8 @@ class SettingsNavigator(
         var defaultPlayer: FullscreenPlayer
         /** A hint about a found video that starts to play in the page (TV only) */
         var pageVideoHint: Boolean
+        /** A found video that starts to play in the page opens in the built-in player by itself (TV only) */
+        var autoOpenVideos: Boolean
 
         var interfaceMode: Config.InterfaceMode
         var theme: Config.Theme
@@ -677,6 +679,7 @@ class SettingsNavigator(
             Key.CHANNEL_DOWNLOADS -> store.channelDownloads = !store.channelDownloads
             Key.AD_BLOCK -> store.adBlockEnabled = !store.adBlockEnabled
             Key.TRACKING_PROTECTION -> store.trackingProtection = !store.trackingProtection
+            Key.VIDEO_AUTO_OPEN -> store.autoOpenVideos = !store.autoOpenVideos
             Key.VIDEO_HINT -> store.pageVideoHint = !store.pageVideoHint
             Key.ASK_BEFORE_DOWNLOAD -> store.askBeforeDownload = !store.askBeforeDownload
             Key.DARKENING -> store.darkening = !store.darkening
@@ -1175,6 +1178,8 @@ class SettingsNavigator(
                     string(R.string.settings_video_player_summary) + "\n" +
                             store.defaultPlayer.let { context.getString(R.string.settings_video_player_chosen, string(it.title), string(it.summary)) },
                     FullscreenPlayer.entries.map { string(it.shortTitle) }, store.defaultPlayer.ordinal, segmented = true),
+                Row.Toggle(Key.VIDEO_AUTO_OPEN, string(R.string.settings_video_auto_open),
+                    string(R.string.settings_video_auto_open_summary), store.autoOpenVideos),
                 Row.Toggle(Key.VIDEO_HINT, string(R.string.settings_video_hint), string(R.string.settings_video_hint_summary),
                     store.pageVideoHint)))
         }

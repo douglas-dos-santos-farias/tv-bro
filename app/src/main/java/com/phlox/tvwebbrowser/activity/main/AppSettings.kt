@@ -347,6 +347,7 @@ class AppSettingsStore(
             config.matchFrameRate = value
         }
     override var pageVideoHint: Boolean by config::pageVideoHint
+    override var autoOpenVideos: Boolean by config::autoOpenVideos
     override var askBeforeDownload: Boolean by config::askBeforeDownload
     override var defaultPlayer: FullscreenPlayer
         get() = config.defaultPlayer

@@ -104,6 +104,7 @@ class SettingsNavigatorTest {
             return true
         }
         override var pageVideoHint = false
+        override var autoOpenVideos = true
         override var askBeforeDownload = true
         override var defaultPlayer = FullscreenPlayer.BUILT_IN
         override var interfaceMode = Config.InterfaceMode.AUTO
@@ -507,6 +508,17 @@ class SettingsNavigatorTest {
         }
         navigator(tvUi = false).show(Category.SITES)
         assertFalse(Key.VIDEO_PLAYER in keys())
+    }
+
+    @Test
+    fun videosOpenInTheBuiltInPlayerByDefaultOnTvOnly() {
+        val navigator = navigator(tvUi = true)
+        navigator.show(Category.SITES)
+        assertTrue(row<Row.Toggle>(Key.VIDEO_AUTO_OPEN).checked)
+        navigator.toggle(Key.VIDEO_AUTO_OPEN)
+        assertFalse(store.autoOpenVideos)
+        navigator(tvUi = false).show(Category.SITES)
+        assertFalse(Key.VIDEO_AUTO_OPEN in keys())
     }
 
     @Test

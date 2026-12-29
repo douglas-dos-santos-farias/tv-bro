@@ -606,6 +606,8 @@
     <string name="settings_autoplay">Autoplay media</string>
     <string name="settings_autoplay_summary">Videos and sounds start without a click</string>
     <string name="settings_group_videos">Videos</string>
+    <string name="settings_video_auto_open">Open videos in TV Bro player automatically</string>
+    <string name="settings_video_auto_open_summary">When a video found on the page starts to play, it opens in TV Bro player by itself, unless the site uses its own player</string>
     <string name="settings_video_hint">Hint about videos found on the page</string>
     <string name="settings_video_hint_summary">When such a video starts to play on the page, a short note tells that TV Bro player can play it</string>
     <string name="settings_group_ad_blocking">Ad blocking</string>

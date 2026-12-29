@@ -550,6 +550,8 @@
     <string name="settings_autoplay">Reprodução automática de mídia</string>
     <string name="settings_autoplay_summary">Vídeos e sons começam sem um clique</string>
     <string name="settings_group_videos">Vídeos</string>
+    <string name="settings_video_auto_open">Abrir vídeos no player do TV Bro automaticamente</string>
+    <string name="settings_video_auto_open_summary">Quando um vídeo encontrado na página começa a tocar, ele abre sozinho no player do TV Bro, a menos que o site use o próprio player</string>
     <string name="settings_video_hint">Dica sobre vídeos encontrados</string>
     <string name="settings_video_hint_summary">Quando um desses vídeos começa a tocar na página, uma nota curta avisa que o player do TV Bro pode reproduzi-lo</string>
     <string name="settings_group_ad_blocking">Bloqueio de anúncios</string>

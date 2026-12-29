@@ -897,10 +897,16 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         vb.vVideosPanel.setPlaying(mediaVideo?.takeIf { media?.playing == true }?.url)
     }
 
-    /** The hint plate about a found video that plays in the page */
+    /** A found video that plays in the page: it opens in the built-in player, or the hint plate tells about it */
     private val pageVideoHint = PageVideoHintController(object : PageVideoHintController.Host {
         override val hintsAllowed: Boolean
             get() = AppContext.provideConfig().pageVideoHint
+
+        override val opensVideos: Boolean
+            get() = AppContext.provideConfig().autoOpenVideos &&
+                    controller.playerOf(controller.currentTabState.value.host) == FullscreenPlayer.BUILT_IN
+
+        override fun openPlayer(video: PageVideo) = openBuiltInPlayer(video, mediaPosition(), pageMedia = true, auto = true)
 
         override fun showHint() = vb.vPageVideoHint.appear()
 

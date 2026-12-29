@@ -19,8 +19,11 @@ import java.time.Duration
 class PageVideoHintControllerTest {
     private val calls = mutableListOf<String>()
     private var allowed = true
+    private var opens = false
     private val hint = PageVideoHintController(object : PageVideoHintController.Host {
         override val hintsAllowed get() = allowed
+        override val opensVideos get() = opens
+        override fun openPlayer(video: PageVideo) { calls += "player ${video.url}" }
         override fun showHint() { calls += "show" }
         override fun hideHint(fade: Boolean) { calls += if (fade) "fade" else "hide" }
         override fun openVideos(video: PageVideo) { calls += "open ${video.url}" }
@@ -131,6 +134,33 @@ class PageVideoHintControllerTest {
         play()
         idle(STEADY_MS * 2)
         assertEquals(emptyList<String>(), calls)
+    }
+
+    @Test
+    fun opensThePlayerInPlaceOfTheHintOnceAPage() {
+        opens = true
+        allowed = false
+        play()
+        idle(STEADY_MS)
+        assertEquals(listOf("player ${video.url}"), calls)
+        assertFalse(hint.isShown)
+        assertFalse(hint.backCallback.isEnabled)
+        //the player covers the page, then the user goes back to the player of the page
+        hint.setBlocked(true)
+        hint.setBlocked(false)
+        idle(STEADY_MS * 2)
+        assertEquals(listOf("player ${video.url}"), calls)
+    }
+
+    @Test
+    fun thePlayerDoesNotOpenForShortOrProtectedVideos() {
+        opens = true
+        play(media = media(duration = 30.0))
+        idle(STEADY_MS * 2)
+        assertEquals(emptyList<String>(), calls)
+        hint.setMedia(media().copy(drm = true))
+        idle(STEADY_MS)
+        assertEquals(listOf("show"), calls)
     }
 
     @Test

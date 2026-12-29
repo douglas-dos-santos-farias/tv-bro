@@ -45,6 +45,7 @@ Variants combine two flavor dimensions with the build type: `appstore` = `generi
 - `:app:gecko`: the GeckoView engine (`GeckoWebEngine`, delegates, and a bundled WebExtension under `assets/extensions/generic`). An Android library that `:app` depends on only in `geckoIncluded` variants (`geckoIncludedImplementation`); its keep rules for the app's R8 are in `consumer-rules.pro`.
 - `:adblock`: the ad blocker and the lists of sites of the site filter (see Ad blocking and Site filter), a dependency of `:app` only, plain Kotlin without `android.*`. Its parser, engine, file format and tests are described in `adblock/AGENTS.md`; keep that file up to date with the module.
 - `buildSrc`: convention plugins `tvbro.android.application` and `tvbro.android.library` (both in `TvBroAndroidModulePlugin.kt`). They apply AGP and set compileSdk, minSdk and targetSdk from `gradle/libs.versions.toml`. The product flavors are declared in `app/build.gradle.kts`. All dependency versions live in that version catalog.
+- `tools/atalho/criar-atalho.ps1`: not part of the build; makes a tiny launcher app per site that opens it in the fork (`ACTION_VIEW` to `MainActivity` with `channel_reuse_tab`; keep both names working) and installs it on a Fire TV with adb.
 
 ## Key architecture
 

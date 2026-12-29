@@ -53,6 +53,7 @@
     <!-- a focused button of the TV bar, the same in both themes -->
     <color name="ds_bar_focus">#FFFFFF</color>
     <color name="ds_on_bar_focus">#1B1B1B</color>
+    <color name="ds_bar_focus_danger">#C5221F</color>
     <color name="ds_scrim">#52000000</color>
     <!--
     The dark values of the tokens that differ, also in the light theme: the overlays of the players over a video

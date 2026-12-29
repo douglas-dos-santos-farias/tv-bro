@@ -1520,6 +1520,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         when (event) {
             is BrowserUiEvent.Progress -> showProgress(event.value)
             is BrowserUiEvent.TabUpdated -> vb.vTabs.onTabUpdated(event.tab)
+            is BrowserUiEvent.ThumbnailUpdated -> vb.vTabs.onTabUpdated(event.tab)
             is BrowserUiEvent.PopupBlocked -> {
                 val msg = activity.getString(if (event.newTab) R.string.new_tab_blocked else R.string.popup_dialog_blocked)
                 NotificationView.show(vb.rlRoot, R.drawable.ic_block_popups, msg)

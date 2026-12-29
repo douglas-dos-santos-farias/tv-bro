@@ -11,6 +11,7 @@ import com.phlox.tvwebbrowser.singleton.AppDatabase
 import com.phlox.tvwebbrowser.utils.themeColor
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,6 +48,25 @@ class DarkBarThemeTest {
         val dark = ContextThemeWrapper(activity, R.style.ThemeOverlay_TVBro_Video)
         ActionBar(dark)
         TabsView(dark)
+    }
+
+    /** The warning sign of an insecure site sits on the white of the focus, also in the night theme */
+    @Test
+    @Config(qualifiers = "+night")
+    fun theFocusedWarningSignStaysDarkAtNight() =
+        assertEquals(0xFFC5221F.toInt(), activity.themeColor(R.attr.tbColorDsBarDanger))
+
+    /** A card scrolled partly out must not be drawn under and past the new tab button */
+    @Test
+    fun theTabsAreCutAtTheSidesOnlyByTheRoomOfTheFocus() {
+        val screen = LayoutInflater.from(activity).inflate(R.layout.activity_main, null)
+        val strip = screen.findViewById<View>(R.id.rvTabs)
+        strip.layout(0, 0, 800, 216)
+        val grow = activity.resources.getDimensionPixelSize(R.dimen.ds_tab_card_grow)
+        val clip = strip.clipBounds!!
+        assertEquals(-grow, clip.left)
+        assertEquals(800 + grow, clip.right)
+        assertTrue(clip.top < 0 && clip.bottom > 216)
     }
 
     @Test

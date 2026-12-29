@@ -47,6 +47,8 @@
     <dimen name="ds_size_tab_height">108dp</dimen>
     <dimen name="ds_tab_card_height">84dp</dimen>
     <dimen name="ds_tab_card_spacing">16dp</dimen>
+    <!-- how far a focused card grows past its sides -->
+    <dimen name="ds_tab_card_grow">8dp</dimen>
     <dimen name="ds_tab_card_focus_border">3dp</dimen>
     <dimen name="ds_size_tab_menu_width">210dp</dimen>
     <!-- the ⋮ menu of the TV bar: its longest label (German, French) whole -->

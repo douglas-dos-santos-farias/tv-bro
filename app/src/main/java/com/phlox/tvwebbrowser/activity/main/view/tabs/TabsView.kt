@@ -57,6 +57,11 @@ class TabsView @JvmOverloads constructor(
         if (parent.getChildAdapterPosition(view) > 0) outRect.left = spacing
       }
     })
+    //clipChildren is off for the focused card to grow, which would also draw a card scrolled out past the button
+    val grow = resources.getDimensionPixelSize(R.dimen.ds_tab_card_grow)
+    vb.rvTabs.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+      v.clipBounds = Rect(-grow, -v.height, v.width + grow, 2 * v.height)
+    }
     vb.btnAdd.setOnClickListener{
       listener?.onAddNewTabSelected()
     }

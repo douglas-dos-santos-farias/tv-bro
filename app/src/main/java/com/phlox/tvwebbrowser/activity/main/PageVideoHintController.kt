@@ -16,7 +16,8 @@ import com.phlox.tvwebbrowser.webengine.PageVideo
  * changes, something covers the page, the page goes fullscreen or the video is no longer known. Back while it
  * shows ([backCallback], also while it fades out after its time) opens the Videos panel at the video.
  * With [Host.opensVideos] the built-in player opens by the same rules in place of the hint ([Host.openPlayer]),
- * except for protected videos, which it can not play.
+ * except for protected videos, which it can not play; after the user closed the player ([playerClosed]) the next
+ * play opens it again.
  */
 class PageVideoHintController(private val host: Host) {
     interface Host {
@@ -78,6 +79,14 @@ class PageVideoHintController(private val host: Host) {
 
     fun setMediaVideo(video: PageVideo?) {
         this.video = video
+        update()
+    }
+
+    /** The user closed the built-in player, maybe by mistake: it takes the video again when the page plays it */
+    fun playerClosed() {
+        if (!host.opensVideos) return
+        shownPages.remove(page)
+        shownVideos.remove(video?.url)
         update()
     }
 

@@ -516,7 +516,10 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                             activity.getString(R.string.player_fallback), top = true)
                     }
                 }
-                PlayerScreenView.Exit.BACK -> position?.let { media?.seekTo(it) }
+                PlayerScreenView.Exit.BACK -> {
+                    position?.let { media?.seekTo(it) }
+                    pageVideoHint.playerClosed()
+                }
                 else -> {}
             }
             playerChoice.playerOpen = false

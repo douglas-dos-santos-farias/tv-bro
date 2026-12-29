@@ -37,6 +37,23 @@ class PageVideoHintControllerTest {
 
     private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
+    @Test
+    fun thePlayerOpensAgainOnTheNextPlayAfterItWasClosed() {
+        opens = true
+        play()
+        idle(PageVideoHintController.STEADY_MS)
+        //the player covers the page, which pauses; the user closes it
+        hint.setBlocked(true)
+        hint.setMedia(media(playing = false))
+        hint.playerClosed()
+        hint.setBlocked(false)
+        idle(PageVideoHintController.STEADY_MS * 2)
+        assertEquals(listOf("player ${video.url}"), calls)
+        hint.setMedia(media())
+        idle(PageVideoHintController.STEADY_MS)
+        assertEquals(listOf("player ${video.url}", "player ${video.url}"), calls)
+    }
+
     /** A page shown without anything over it, its found video playing with sound */
     private fun play(page: String = "1|https://example.com/episode", media: MediaState = media()) {
         hint.setPage(page)

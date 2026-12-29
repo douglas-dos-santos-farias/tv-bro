@@ -17,6 +17,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,4 +89,7 @@ class TabCardsTest {
 
     @Test
     fun theTitleIsShown() = assertEquals("Plyr", holder().show(tab(picture = false)).vb.tvTitle.text.toString())
+
+    @Test
+    fun thePictureIsClippedToTheRoundedCard() = assertTrue(holder().vb.flCard.clipToOutline)
 }

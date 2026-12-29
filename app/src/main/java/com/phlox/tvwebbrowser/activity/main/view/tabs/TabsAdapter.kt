@@ -92,6 +92,8 @@ class TabsAdapter(private val tabsView: TabsView) : RecyclerView.Adapter<TabView
                 }
             }
             vb.ivFavicon.clipToOutline = true
+            //the picture stays inside the rounded card (android:clipToOutline is from API 31)
+            vb.flCard.clipToOutline = true
         }
 
         fun bind(tabState: BrowserTab) {

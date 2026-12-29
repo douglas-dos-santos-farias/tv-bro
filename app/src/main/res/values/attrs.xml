@@ -110,6 +110,9 @@
     <attr name="tbColorDsVideoScrimBottom" format="color" />
     <!-- The ring of the spinner over a video, under its arc of the selected color -->
     <attr name="tbColorDsVideoSpinnerTrack" format="color" />
+    <attr name="tbColorDsBarFocus" format="color" />
+    <attr name="tbColorDsOnBarFocus" format="color" />
+    <attr name="tbColorDsBarDanger" format="color" />
     <!--
     Sizes of the rows of the settings screens: the TV values are in Theme.TVBro, the phone ones in
     ThemeOverlay.TVBro.Settings.Phone, which the phone page lays over its rows

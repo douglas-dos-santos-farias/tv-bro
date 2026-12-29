@@ -2,14 +2,13 @@
 <!-- A button of a group of the TV bar (ActionBar): the icon of its action and a count (videos, downloads) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/ds_size_toolbar_segment"
+    android:layout_width="wrap_content"
     android:layout_height="match_parent">
 
   <!-- selected (activated) while its panel is open, or while its mode is on (incognito) -->
-  <ImageButton
-      style="@style/Widget.TVBro.ImageButton.Ds.Segment"
+  <com.phlox.tvwebbrowser.activity.main.view.LabeledImageButton
+      style="@style/Widget.TVBro.ImageButton.Ds.Bar"
       android:id="@+id/ibAction"
-      android:layout_width="match_parent"
       android:nextFocusDown="@+id/vTabs"
       tools:src="@drawable/ic_downloads" />
 

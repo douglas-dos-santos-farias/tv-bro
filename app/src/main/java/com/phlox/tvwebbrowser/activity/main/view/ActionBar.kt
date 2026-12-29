@@ -16,6 +16,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.lifecycle.lifecycleScope
 import com.phlox.tvwebbrowser.AppContext
 import com.phlox.tvwebbrowser.Config
@@ -223,9 +224,7 @@ class ActionBar @JvmOverloads constructor(
             }
         }
 
-        //the groups and the address field clip their buttons to the rounded border
-        vb.llNavigation.clipToOutline = true
-        vb.llFunctions.clipToOutline = true
+        //the address field clips its buttons to the rounded border
         vb.llAddress.clipToOutline = true
 
         if (Utils.isFireTV(context)) {
@@ -275,7 +274,6 @@ class ActionBar @JvmOverloads constructor(
         //⋮ stays the last view of its group
         while (vb.llFunctions.childCount > 1) vb.llFunctions.removeViewAt(0)
         fill(vb.llFunctions, end, iconOf, titleOf)
-        if (end.isNotEmpty()) vb.llFunctions.addView(separator(), vb.llFunctions.childCount - 1)
         if (lastFocused != null && lastFocused !in listOf(vb.ibMenu, vb.ibSite, vb.flUrl, vb.ibVoiceSearch, vb.ibMore) &&
                 buttons.values.none { it.button === lastFocused }) {
             lastFocused = null
@@ -293,12 +291,11 @@ class ActionBar @JvmOverloads constructor(
         focusedAction?.let { buttons[it]?.button?.requestFocus() }
     }
 
-    /** Adds the buttons of the [actions] to the [group], separators between them */
+    /** Adds the buttons of the [actions] to the [group] */
     private fun fill(group: LinearLayout, actions: List<BrowserAction>, iconOf: (BrowserAction) -> Int,
                      titleOf: (BrowserAction) -> String) {
         val inflater = LayoutInflater.from(context)
-        actions.forEachIndexed { i, action ->
-            if (i > 0) group.addView(separator(), group.childCount - (if (group === vb.llFunctions) 1 else 0))
+        actions.forEach { action ->
             val root = inflater.inflate(R.layout.view_bar_button, group, false)
             val button = root.findViewById<ImageButton>(R.id.ibAction)
             //each button its own id, so the focus can find it again
@@ -313,8 +310,6 @@ class ActionBar @JvmOverloads constructor(
             buttons[action] = BarButton(root, button, root.findViewById(R.id.tvBadge))
         }
     }
-
-    private fun separator(): View = LayoutInflater.from(context).inflate(R.layout.view_bar_separator, this, false)
 
     /** The state of the page and the browser on the buttons there are */
     private fun showState() {
@@ -440,6 +435,9 @@ class ActionBar @JvmOverloads constructor(
      */
     fun setSiteState(host: String, connection: SiteConnection) {
         vb.ibSite.showSiteConnection(host, connection)
+        //dark on the white of the focus, the warning sign too
+        vb.ibSite.imageTintList = AppCompatResources.getColorStateList(context,
+            if (connection.insecure) R.color.ds_bar_danger else R.color.ds_bar_icon)
         vb.ibSite.imageAlpha = if (host.isNotEmpty()) OPAQUE else DIMMED
     }
 

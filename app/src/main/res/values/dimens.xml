@@ -454,4 +454,10 @@
     <!-- Who is watching: the tiles of the profiles -->
     <dimen name="ds_profile_tile_width">168dp</dimen>
     <dimen name="ds_profile_tile_icon">48dp</dimen>
+    <!-- the TV bar -->
+    <dimen name="ds_radius_pill">100dp</dimen>
+    <dimen name="ds_bar_gap">8dp</dimen>
+    <dimen name="ds_bar_icon_padding">12dp</dimen>
+    <dimen name="ds_bar_label_max">220dp</dimen>
+    <dimen name="ds_bar_label_end">18dp</dimen>
 </resources>

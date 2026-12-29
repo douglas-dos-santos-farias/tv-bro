@@ -145,6 +145,27 @@
         <item name="android:padding">@dimen/ds_border_hairline</item>
     </style>
 
+    <!-- A button of the TV bar (LabeledImageButton) -->
+    <style name="Widget.TVBro.ImageButton.Ds.Bar">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/ds_bar_button_bg</item>
+        <item name="android:padding">@dimen/ds_bar_icon_padding</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="tint">@color/ds_bar_icon</item>
+    </style>
+
+    <!-- A group of buttons of the TV bar -->
+    <style name="Widget.TVBro.BarGroup" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginStart">@dimen/ds_space_gutter</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:divider">@drawable/ds_bar_gap</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
     <!-- The separator between toolbar segments -->
     <style name="Widget.TVBro.ToolbarSeparator" parent="">
         <item name="android:layout_width">@dimen/ds_border_hairline</item>

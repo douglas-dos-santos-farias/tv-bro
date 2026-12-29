@@ -65,6 +65,9 @@
         <item name="tbColorDsVideoScrimMiddle">@color/ds_video_scrim_middle</item>
         <item name="tbColorDsVideoScrimBottom">@color/ds_video_scrim_bottom</item>
         <item name="tbColorDsVideoSpinnerTrack">@color/ds_video_spinner_track</item>
+        <item name="tbColorDsBarFocus">@color/ds_bar_focus</item>
+        <item name="tbColorDsOnBarFocus">@color/ds_on_bar_focus</item>
+        <item name="tbColorDsBarDanger">@color/ds_danger</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.TVBro.Dialog.Alert</item>
         <item name="tbSettingsRowMinHeight">@dimen/ds_settings_row_min_height</item>
         <item name="tbSettingsRowPadding">@dimen/ds_settings_row_padding</item>

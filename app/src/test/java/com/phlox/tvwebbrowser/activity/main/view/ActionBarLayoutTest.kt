@@ -64,21 +64,21 @@ class ActionBarLayoutTest {
         assertEquals(listOf(R.string.navigate_back, R.string.navigate_forward, R.string.refresh_page,
             R.string.videos_on_page, R.string.bookmarks, R.string.downloads, R.string.incognito_mode)
             .map { activity.getString(it) }, bar.buttonActions.map { bar.buttonOf(it)!!.contentDescription })
-        //buttons and separators: 3 + 2 before the address, 4 + 3 and the one before ⋮, then ⋮ after it
-        assertEquals(5, navigation.childCount)
-        assertEquals(9, functions.childCount)
+        //3 buttons before the address, 4 and then ⋮ after it
+        assertEquals(3, navigation.childCount)
+        assertEquals(5, functions.childCount)
         assertSame(bar.moreButton, functions.getChildAt(functions.childCount - 1))
         assertTrue(bar.findViewById<View>(R.id.ibMenu).visibility == View.VISIBLE)
         bar.buttonActions.forEach { assertEquals(R.id.vTabs, bar.buttonOf(it)!!.nextFocusDownId) }
     }
 
-    /** The kids profile has no downloads and no incognito mode: their buttons and separators are not there */
+    /** The kids profile has no downloads and no incognito mode: their buttons are not there */
     @Test
     fun unavailableActionsHaveNoButtons() {
         bar.setLayout(BarLayout.DEFAULT) { it != BrowserAction.DOWNLOADS && it != BrowserAction.INCOGNITO }
         assertEquals(listOf(BrowserAction.PAGE_VIDEOS, BrowserAction.BOOKMARKS),
             bar.buttonActions.filter { bar.anchorOf(it).endAlignTo != null })
-        assertEquals(5, functions.childCount)
+        assertEquals(3, functions.childCount)
     }
 
     @Test

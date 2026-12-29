@@ -1,5 +1,10 @@
 package com.phlox.tvwebbrowser.browser
 
+import org.robolectric.annotation.GraphicsMode
+import org.junit.Assert.assertNotSame
+import kotlinx.coroutines.runBlocking
+import java.io.ByteArrayOutputStream
+import android.graphics.Bitmap
 import android.content.ComponentCallbacks2
 import android.os.Looper
 import androidx.room.Room
@@ -27,6 +32,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BrowserControllerTabsTest {
     private val context get() = RuntimeEnvironment.getApplication()
     private lateinit var db: AppDatabase
@@ -567,5 +573,49 @@ class BrowserControllerTabsTest {
         } finally {
             config.incognitoMode = false
         }
+    }
+
+    private fun picture(width: Int, height: Int) = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
+
+    private fun card(tab: BrowserTab): Bitmap? = runBlocking { controller.loadCardThumbnail(tab, 300) }
+
+    private fun thumbnailFile(name: String, bytes: ByteArray) =
+        File(context.cacheDir, "${TabFilesStore.THUMBNAILS_DIR}/$name.png").also { it.parentFile!!.mkdirs(); it.writeBytes(bytes) }
+
+    @Test
+    fun aCardThumbnailIsASmallCopy() {
+        val tab = BrowserTab()
+        tab.thumbnail = picture(960, 540)
+        val card = card(tab)!!
+        assertEquals(300, card.width)
+        assertNotSame(tab.thumbnail, card)
+    }
+
+    @Test
+    fun aSmallThumbnailIsCopiedToo() {
+        val tab = BrowserTab()
+        tab.thumbnail = picture(100, 60)
+        assertNotSame(tab.thumbnail, card(tab))
+    }
+
+    @Test
+    fun aCardThumbnailFromFileIsNotKeptInTheTab() {
+        val png = ByteArrayOutputStream().also { picture(960, 540).compress(Bitmap.CompressFormat.PNG, 100, it) }
+        thumbnailFile("card", png.toByteArray())
+        val tab = BrowserTab(thumbnailHash = "card")
+        assertTrue(card(tab)!!.width <= 300)
+        assertNull(tab.thumbnail)
+    }
+
+    @Test
+    fun noCardThumbnailWithoutAFile() {
+        assertNull(card(BrowserTab()))
+        assertNull(card(BrowserTab(thumbnailHash = "deleted")))
+    }
+
+    @Test
+    fun aCorruptThumbnailFileGivesNull() {
+        thumbnailFile("broken", byteArrayOf(1, 2, 3))
+        assertNull(card(BrowserTab(thumbnailHash = "broken")))
     }
 }

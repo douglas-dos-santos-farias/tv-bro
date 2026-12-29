@@ -375,6 +375,21 @@ class BrowserController : ActiveModel() {
         return tab.thumbnail
     }
 
+    /**
+     * A copy of the thumbnail at most [maxWidth] wide, for the cards of the tab strip: not kept in the tab, whose
+     * thumbnail is as big as the screen
+     */
+    suspend fun loadCardThumbnail(tab: BrowserTab, maxWidth: Int): Bitmap? {
+        val source = tab.thumbnail ?: tab.thumbnailHash?.let {
+            withContext(Dispatchers.IO) { tabFiles.loadThumbnail(it, maxWidth) }
+        } ?: return null
+        val width = minOf(maxWidth, source.width)
+        val height = maxOf(1, source.height * width / source.width)
+        val scaled = Bitmap.createScaledBitmap(source, width, height, true)
+        //the engine draws the next picture of the page into the thumbnail of the tab: never give that one out
+        return if (scaled === tab.thumbnail) scaled.copy(Bitmap.Config.RGB_565, false) else scaled
+    }
+
     /** The system is short of memory: all background tabs drop their pages, as far as they may ([mayUnload]) */
     fun trimMemory() {
         val openers = openerTabs()

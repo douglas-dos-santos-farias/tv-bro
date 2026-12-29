@@ -130,6 +130,17 @@ class TabFilesStore(filesDir: File, cacheDir: File) {
         return BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inMutable = true })
     }
 
+    /** The saved thumbnail decoded small, close to [maxWidth] and not under it (blocking) */
+    fun loadThumbnail(name: String, maxWidth: Int): Bitmap? {
+        val file = thumbnailFile(name)
+        if (!file.exists()) return null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= maxWidth) sample *= 2
+        return BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
+    }
+
     /**
      * Deletes the files of a tab (blocking).
      */

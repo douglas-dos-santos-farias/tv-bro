@@ -31,6 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/rlActionBar"
+        android:theme="@style/ThemeOverlay.TVBro.Video"
         android:background="?attr/tbColorDsBgChrome"
         android:elevation="5dp"
         android:clipChildren="false"
@@ -99,6 +100,7 @@
     <!-- under the focused tab: Down opens its menu -->
     <LinearLayout
         android:id="@+id/llTabOptionsHint"
+        android:theme="@style/ThemeOverlay.TVBro.Video"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/ds_tab_hint_height"
         android:orientation="horizontal"

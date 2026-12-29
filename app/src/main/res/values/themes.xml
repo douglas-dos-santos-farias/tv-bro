@@ -78,7 +78,7 @@
 
     <!--
     The overlays of the players over a video (the seek bar of the video mode, the built-in player, its panels, the choice
-    of a stream): always the dark tokens, also in the light theme, set with android:theme on their views
+    of a stream) and the TV bar with its tabs: always the dark tokens, also in the light theme, set with android:theme on their views
     -->
     <style name="ThemeOverlay.TVBro.Video" parent="">
         <item name="tbColorDsBgPage">@color/ds_dark_bg_page</item>

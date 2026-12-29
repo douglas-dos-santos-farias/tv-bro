@@ -31,6 +31,7 @@ import com.phlox.tvwebbrowser.browser.HomePageUrl
 import com.phlox.tvwebbrowser.browser.SiteConnection
 import com.phlox.tvwebbrowser.databinding.ViewActionbarBinding
 import com.phlox.tvwebbrowser.utils.Utils
+import com.phlox.tvwebbrowser.utils.activity
 import com.phlox.tvwebbrowser.utils.activemodel.ActiveModelsRepository
 import kotlinx.coroutines.launch
 
@@ -40,7 +41,7 @@ class ActionBar @JvmOverloads constructor(
 
     private val vb = ViewActionbarBinding.inflate( LayoutInflater.from(context),this)
     var callback: Callback? = null
-    private var downloadsModel = ActiveModelsRepository.get(DownloadsModel::class, context)
+    private var downloadsModel = ActiveModelsRepository.get(DownloadsModel::class, activity!!)
     /**
      * The address is edited: the field is selected and its text has the focus. Otherwise the address
      * is a focus stop (focused, not edited), so Left and Right move between the bar buttons
@@ -241,7 +242,7 @@ class ActionBar @JvmOverloads constructor(
         vb.etUrl.setOnTouchListener(etUrlTouchListener)
 
 
-        (context as AppCompatActivity).lifecycleScope.launch {
+        (activity as AppCompatActivity).lifecycleScope.launch {
             downloadsModel.activeCount.collect { count ->
                 activeDownloads = count
                 showState()

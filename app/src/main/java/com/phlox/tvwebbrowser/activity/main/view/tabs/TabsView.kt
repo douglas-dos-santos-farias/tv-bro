@@ -13,6 +13,7 @@ import com.phlox.tvwebbrowser.activity.main.view.tabs.TabsAdapter.Listener
 import com.phlox.tvwebbrowser.browser.BrowserController
 import com.phlox.tvwebbrowser.databinding.ViewTabsBinding
 import com.phlox.tvwebbrowser.model.BrowserTab
+import com.phlox.tvwebbrowser.utils.activity
 import com.phlox.tvwebbrowser.utils.activemodel.ActiveModelsRepository
 import com.phlox.tvwebbrowser.utils.observable.ObservableList
 
@@ -44,7 +45,7 @@ class TabsView @JvmOverloads constructor(
 
   fun init() {
     if (isInEditMode) return
-    controller = ActiveModelsRepository.get(BrowserController::class, context)
+    controller = ActiveModelsRepository.get(BrowserController::class, activity!!)
     adapter.controller = controller
     vb.rvTabs.layoutManager = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
     //neighbour tabs share their border

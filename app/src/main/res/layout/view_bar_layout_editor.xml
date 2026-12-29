@@ -54,6 +54,7 @@ show (it takes no focus and no clicks), then the card of the rows (the close but
       android:importantForAccessibility="noHideDescendants">
 
     <com.phlox.tvwebbrowser.activity.main.view.ActionBar
+      android:theme="@style/ThemeOverlay.TVBro.Video"
         android:id="@+id/vPreview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

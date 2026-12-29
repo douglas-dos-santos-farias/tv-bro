@@ -1,33 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A tab: one focus stop; selected (activated) when it is the current tab -->
+<!-- A tab: a card with the picture of its page over its title; one focus stop, activated when it is the current tab -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/ds_size_tab_width"
     android:layout_height="@dimen/ds_size_tab_height"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
+    android:orientation="vertical"
     android:focusable="true"
     android:focusableInTouchMode="true"
-    android:paddingStart="@dimen/ds_space_tab_inset"
-    android:paddingEnd="@dimen/ds_space_tab_inset"
-    android:background="@drawable/ds_tab_bg">
+    android:defaultFocusHighlightEnabled="false"
+    android:stateListAnimator="@animator/ds_tab_card_focus">
 
-    <!-- round (the adapter clips it to an oval) -->
-    <ImageView
-        android:id="@+id/ivFavicon"
-        android:layout_width="@dimen/ds_size_favicon_tab"
-        android:layout_height="@dimen/ds_size_favicon_tab"
-        android:scaleType="centerCrop"
-        android:importantForAccessibility="no"
-        tools:src="@mipmap/ic_launcher" />
+    <!-- clipped to the rounded background; the border of the focus and of the current tab is drawn over the picture -->
+    <FrameLayout
+        android:id="@+id/flCard"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/ds_tab_card_height"
+        android:duplicateParentState="true"
+        android:background="@drawable/ds_tab_strip_card_bg"
+        android:foreground="@drawable/ds_tab_card_border">
+
+        <ImageView
+            android:id="@+id/ivThumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
+
+        <!-- without a picture; round (the adapter clips it to an oval) -->
+        <ImageView
+            android:id="@+id/ivFavicon"
+            android:layout_width="@dimen/ds_size_favicon_tab"
+            android:layout_height="@dimen/ds_size_favicon_tab"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            tools:src="@mipmap/ic_launcher" />
+    </FrameLayout>
 
     <TextView
         style="@style/Widget.TVBro.Text.TabTitle"
         android:id="@+id/tvTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginStart="@dimen/ds_space_icon_text"
+        android:gravity="center_vertical"
         android:textColor="?attr/tbColorDsInk"
         android:singleLine="true"
         android:ellipsize="end"

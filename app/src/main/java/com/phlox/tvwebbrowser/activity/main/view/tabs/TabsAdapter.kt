@@ -95,7 +95,13 @@ class TabsAdapter(private val tabsView: TabsView) : RecyclerView.Adapter<TabView
         }
 
         fun bind(tabState: BrowserTab) {
+            //a card of another tab must not show its picture; the same tab keeps it until the new one is there
+            if (vb.root.tag !== tabState) {
+                vb.ivThumbnail.setImageDrawable(null)
+                vb.ivFavicon.visibility = View.VISIBLE
+            }
             vb.root.tag = tabState
+            showThumbnail(tabState)
 
             vb.tvTitle.text = tabState.title
             //the current tab looks selected; the focused one has the focus look
@@ -145,6 +151,18 @@ class TabsAdapter(private val tabsView: TabsView) : RecyclerView.Adapter<TabView
                     listener?.showTabMenu(tabState, vb.root)
                 }
                 true
+            }
+        }
+
+        private fun showThumbnail(tab: BrowserTab) {
+            val controller = controller ?: return
+            val scope = (itemView.activity as AppCompatActivity).lifecycleScope
+            val width = itemView.resources.getDimensionPixelSize(R.dimen.ds_size_tab_width)
+            scope.launch(Dispatchers.Main.immediate) {
+                val picture = controller.loadCardThumbnail(tab, width) ?: return@launch
+                if (vb.root.tag !== tab) return@launch //the card shows another tab by now
+                vb.ivThumbnail.setImageBitmap(picture)
+                vb.ivFavicon.visibility = View.GONE
             }
         }
     }

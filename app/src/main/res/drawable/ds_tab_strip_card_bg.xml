@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of a tab of the TV bar -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/ds_radius_lg" />
+    <solid android:color="?attr/tbColorDsControl" />
+</shape>

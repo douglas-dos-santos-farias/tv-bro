@@ -1665,7 +1665,10 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         menuOverlayCapture = lifecycleScope.launch {
             if (currentTab.isWebEngineCreated) {
                 currentTab.webEngine.renderThumbnail(currentTab.thumbnail, onScreen = pageShown)
-                    ?.let { currentTab.updateThumbnail(it) }
+                    ?.let {
+                        currentTab.updateThumbnail(it)
+                        vb.vTabs.onTabUpdated(currentTab)
+                    }
             }
             menuOverlayCapture = null
             revealMenuOverlay(onShown)

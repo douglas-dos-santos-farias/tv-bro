@@ -45,14 +45,7 @@
             android:layout_marginEnd="@dimen/ds_space_screen_x"
             android:layout_marginTop="@dimen/ds_space_screen_top" />
 
-        <!-- the bottom edge of the bar; the tabs are drawn over it -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/ds_border_hairline"
-            android:layout_alignBottom="@+id/vTabs"
-            android:background="?attr/tbColorDsLine" />
-
-        <com.phlox.tvwebbrowser.activity.main.view.tabs.TabsView
+            <com.phlox.tvwebbrowser.activity.main.view.tabs.TabsView
             android:id="@+id/vTabs"
             android:layout_width="match_parent"
             android:layout_height="@dimen/ds_size_tab_height"
@@ -61,8 +54,17 @@
             android:paddingStart="@dimen/ds_space_screen_x"
             android:paddingEnd="@dimen/ds_space_screen_x"
             android:clipToPadding="false"
+            android:clipChildren="false"
             android:focusable="true"
             />
+
+        <!-- the bottom edge of the bar -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/ds_border_hairline"
+            android:layout_below="@+id/vTabs"
+            android:layout_marginTop="@dimen/ds_space_gutter"
+            android:background="?attr/tbColorDsLine" />
     </RelativeLayout>
 
     <ImageView

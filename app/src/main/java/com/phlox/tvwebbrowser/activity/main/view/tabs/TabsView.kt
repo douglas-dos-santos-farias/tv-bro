@@ -44,15 +44,17 @@ class TabsView @JvmOverloads constructor(
   }
 
   fun init() {
+    //the focused card grows past the strip
+    clipChildren = false
+    clipToPadding = false
     if (isInEditMode) return
     controller = ActiveModelsRepository.get(BrowserController::class, activity!!)
     adapter.controller = controller
     vb.rvTabs.layoutManager = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
-    //neighbour tabs share their border
-    val overlap = resources.getDimensionPixelSize(R.dimen.ds_border_hairline)
+    val spacing = resources.getDimensionPixelSize(R.dimen.ds_tab_card_spacing)
     vb.rvTabs.addItemDecoration(object : RecyclerView.ItemDecoration() {
       override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-        if (parent.getChildAdapterPosition(view) > 0) outRect.left = -overlap
+        if (parent.getChildAdapterPosition(view) > 0) outRect.left = spacing
       }
     })
     vb.btnAdd.setOnClickListener{
